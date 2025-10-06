@@ -15,26 +15,83 @@
             <label for="creativeName">Creative Name</label>
             <input type="text" id="creativeName" placeholder="e.g. BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_300x250_CAN196_WelcomeBonus">
             <button onclick="validateCreativeName()">Validate Creative Name</button>
-            <div class="example">
-                <strong>Mandatory Format (12 fields):</strong>
-                <code>Group_Brand_Country_Region_Language_Product_ProductDetail_CreativeCategory_CreativeVisualDetail_CallToAction_CreativeFormat_Size</code>
-                <br><br>
-                <strong>With Optional Fields (14 fields):</strong>
-                <code>Group_Brand_Country_Region_Language_Product_ProductDetail_CreativeCategory_CreativeVisualDetail_CallToAction_CreativeFormat_Size_CreativeJobID_CreativeContentDetail</code>
-                <br><br>
-                <strong>Example (with optional fields):</strong>
-                <code>BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_1920x1080_CAN196_WelcomeBonus</code>
-                <br><br>
-                <strong>Example (mandatory only):</strong>
-                <code>BWG_BTW_UK_ALL_EN_CS_Roulette_P_ThiHen_Register_STAT_300x250</code>
+            
+            <div class="format-guide">
+                <h3>📋 Format Guide</h3>
+                
+                <div class="format-cards">
+                    <div class="format-card mandatory">
+                        <div class="card-header">
+                            <span class="card-icon">✅</span>
+                            <h4>Mandatory Format (12 fields)</h4>
+                        </div>
+                        <div class="field-breakdown">
+                            <span class="field-item">Group</span>
+                            <span class="field-item">Brand</span>
+                            <span class="field-item">Country</span>
+                            <span class="field-item">Region</span>
+                            <span class="field-item">Language</span>
+                            <span class="field-item">Product</span>
+                            <span class="field-item">ProductDetail</span>
+                            <span class="field-item">CreativeCategory</span>
+                            <span class="field-item">CreativeVisualDetail</span>
+                            <span class="field-item">CallToAction</span>
+                            <span class="field-item">CreativeFormat</span>
+                            <span class="field-item">Size</span>
+                        </div>
+                    </div>
+                    
+                    <div class="format-card optional">
+                        <div class="card-header">
+                            <span class="card-icon">➕</span>
+                            <h4>With Optional Fields (14 fields)</h4>
+                        </div>
+                        <div class="field-breakdown">
+                            <span class="field-item">Group</span>
+                            <span class="field-item">Brand</span>
+                            <span class="field-item">Country</span>
+                            <span class="field-item">Region</span>
+                            <span class="field-item">Language</span>
+                            <span class="field-item">Product</span>
+                            <span class="field-item">ProductDetail</span>
+                            <span class="field-item">CreativeCategory</span>
+                            <span class="field-item">CreativeVisualDetail</span>
+                            <span class="field-item">CallToAction</span>
+                            <span class="field-item">CreativeFormat</span>
+                            <span class="field-item">Size</span>
+                            <span class="field-item optional-field">CreativeJobID</span>
+                            <span class="field-item optional-field">CreativeContentDetail</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="examples-section">
+                    <h4>💡 Examples</h4>
+                    <div class="example-item">
+                        <div class="example-label">
+                            <span class="badge full">With Optional Fields</span>
+                        </div>
+                        <div class="example-code">BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_1920x1080_CAN196_WelcomeBonus</div>
+                        <button class="copy-example-btn" onclick="copyExampleToInput('BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_1920x1080_CAN196_WelcomeBonus')">Try This Example</button>
+                    </div>
+                    
+                    <div class="example-item">
+                        <div class="example-label">
+                            <span class="badge minimal">Mandatory Only</span>
+                        </div>
+                        <div class="example-code">BWG_BTW_UK_ALL_EN_CS_Roulette_P_ThiHen_Register_STAT_300x250</div>
+                        <button class="copy-example-btn" onclick="copyExampleToInput('BWG_BTW_UK_ALL_EN_CS_Roulette_P_ThiHen_Register_STAT_300x250')">Try This Example</button>
+                    </div>
+                </div>
             </div>
+            
             <div id="creativeResult"></div>
         </div>
 
         <!-- Creative Name Generator Section -->
         <div class="generator-container">
-            <h2>Creative Name Generator (Excel-like Grid)</h2>
-            <p><strong>Excel-like interface with autocomplete, drag-fill, and bulk generation</strong></p>
+            <h2>Creative Name Generator</h2>
+            <p><strong>Smart interface with autocomplete, drag-fill, and bulk generation</strong></p>
             
             <div class="generator-controls">
                 <button onclick="addRows(5)" class="add-btn">Add 5 Rows</button>

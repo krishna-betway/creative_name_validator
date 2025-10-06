@@ -606,5 +606,11 @@ function validateGenerated(creativeName) {
   document.querySelector('.validator-container').scrollIntoView({ behavior: 'smooth' });
 }
 
+function copyExampleToInput(exampleText) {
+  document.getElementById('creativeName').value = exampleText;
+  document.getElementById('creativeName').focus();
+  showToast('Example loaded! Click Validate to test it.');
+}
+
 // Initialize generator when page loads
 window.addEventListener('load', initializeGenerator);
