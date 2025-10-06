@@ -1,0 +1,466 @@
+body {
+  background: #f6f8fa;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  color: #222;
+  margin: 0;
+  padding: 0;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.validator-container, .generator-container {
+  width: 100vw;
+  max-width: none;
+  margin: 0;
+  padding: 40px 8vw 32px 8vw;
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+  box-sizing: border-box;
+}
+
+.generator-container {
+  background: #f8fafc;
+  border-top: 2px solid #e2e8f0;
+}
+
+h2 {
+  color: #0ea5e9;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 22px;
+  letter-spacing: -0.5px;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 8px;
+  display: block;
+  color: #374151;
+  font-size: 1.05rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  background: #f9fafb;
+  transition: border 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+select {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  background: #f9fafb;
+  transition: border 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input[type="text"]:focus, select:focus {
+  border: 1.5px solid #0ea5e9;
+  background: #fff;
+}
+
+button {
+  background: #0ea5e9;
+  color: #fff;
+  border: none;
+  padding: 13px 32px;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.18s;
+  box-shadow: 0 2px 8px 0 rgba(14,165,233,0.06);
+  letter-spacing: 0.2px;
+}
+button:hover, button:focus {
+  background: #0369a1;
+}
+
+.example {
+  margin: 12px 0 20px 0;
+  color: #64748b;
+  font-size: 1rem;
+  background: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 7px;
+  border-left: 3px solid #0ea5e9;
+}
+
+code {
+  background: #e0f2fe;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 1em;
+  color: #0369a1;
+}
+
+#creativeResult {
+  margin-top: 20px;
+  font-size: 1.12rem;
+  min-height: 36px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+#creativeResult span {
+  font-weight: 500;
+}
+#creativeResult b {
+  color: #be123c;
+  font-weight: 600;
+}
+
+/* Generator Specific Styles - Excel-like Grid */
+.generator-controls {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.add-btn {
+  background: #10b981;
+}
+
+.add-btn:hover {
+  background: #059669;
+}
+
+.remove-btn {
+  background: #ef4444;
+}
+
+.remove-btn:hover {
+  background: #dc2626;
+}
+
+.generate-btn {
+  background: #3b82f6;
+}
+
+.generate-btn:hover {
+  background: #2563eb;
+}
+
+.clear-btn {
+  background: #6b7280;
+}
+
+.clear-btn:hover {
+  background: #4b5563;
+}
+
+.export-btn {
+  background: #8b5cf6;
+}
+
+.export-btn:hover {
+  background: #7c3aed;
+}
+
+.fill-btn {
+  background: #f59e0b;
+}
+
+.fill-btn:hover {
+  background: #d97706;
+}
+
+.grid-container {
+  margin: 20px 0;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.grid-wrapper {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+.excel-grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 0.875rem;
+  min-width: 1800px;
+}
+
+.excel-grid th {
+  background: linear-gradient(to bottom, #f8fafc, #e2e8f0);
+  border: 1px solid #cbd5e1;
+  padding: 8px 6px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  color: #374151;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.excel-grid th.optional {
+  background: linear-gradient(to bottom, #fef3c7, #fde68a);
+}
+
+.excel-grid th.result {
+  background: linear-gradient(to bottom, #dcfce7, #bbf7d0);
+}
+
+.excel-grid th.status {
+  background: linear-gradient(to bottom, #ddd6fe, #c4b5fd);
+}
+
+.excel-grid th small {
+  display: block;
+  font-weight: 400;
+  color: #6b7280;
+  font-size: 0.7rem;
+  margin-top: 2px;
+}
+
+.excel-grid td {
+  border: 1px solid #e5e7eb;
+  padding: 0;
+  vertical-align: middle;
+  position: relative;
+}
+
+.row-selector {
+  width: 40px;
+  text-align: center;
+  background: #f8fafc;
+  border-right: 2px solid #cbd5e1;
+}
+
+.row-selector input[type="checkbox"] {
+  margin: 0;
+}
+
+.grid-cell {
+  width: 120px;
+  min-width: 100px;
+}
+
+.grid-cell.generated-cell {
+  width: 250px;
+  min-width: 200px;
+}
+
+.grid-cell.status-cell {
+  width: 80px;
+  min-width: 70px;
+  text-align: center;
+}
+
+.cell-input {
+  width: 100%;
+  height: 32px;
+  border: none;
+  padding: 4px 6px;
+  font-size: 0.875rem;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+}
+
+.cell-input:focus {
+  background: #fff7ed;
+  border: 2px solid #3b82f6;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #3b82f6;
+}
+
+.cell-input.optional-input {
+  background: #fefce8;
+}
+
+.cell-input.optional-input:focus {
+  background: #fef3c7;
+}
+
+.selected-cell {
+  background: #dbeafe !important;
+  border: 2px solid #3b82f6 !important;
+}
+
+.drag-start {
+  background: #ecfdf5 !important;
+  border: 2px solid #10b981 !important;
+}
+
+.drag-highlight {
+  background: #fef3c7 !important;
+  border: 1px solid #f59e0b !important;
+}
+
+.generated-text {
+  cursor: pointer;
+  color: #0ea5e9;
+  text-decoration: underline;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  word-break: break-all;
+  display: block;
+  padding: 6px;
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.generated-text:hover {
+  background: #f0f8ff;
+  color: #0369a1;
+}
+
+.success-status {
+  color: #059669;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.error-status {
+  color: #dc2626;
+  cursor: help;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  display: none;
+}
+
+.autocomplete-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.autocomplete-item:hover {
+  background: #f3f4f6;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.bulk-summary {
+  background: linear-gradient(to right, #f0f8ff, #e0f2fe);
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  border-left: 4px solid #0ea5e9;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.bulk-summary h3 {
+  margin: 0 0 10px 0;
+  color: #0369a1;
+  font-size: 1.2rem;
+}
+
+.bulk-summary p {
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #059669;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#bulkResults {
+  margin-top: 20px;
+  font-size: 1.12rem;
+  min-height: 36px;
+  line-height: 1.7;
+  word-break: break-word;
+}
+
+/* Scrollbar styling for grid */
+.grid-wrapper::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.grid-wrapper::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+}
+
+.grid-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (max-width: 768px) {
+  .generator-controls {
+    flex-direction: column;
+  }
+  
+  .generator-controls button {
+    width: 100%;
+  }
+  
+  .validator-container, .generator-container {
+    padding: 20px 5vw;
+  }
+  
+  .excel-grid {
+    font-size: 0.8rem;
+  }
+  
+  .excel-grid th,
+  .excel-grid td {
+    padding: 4px 3px;
+  }
+  
+  .cell-input {
+    height: 28px;
+    font-size: 0.8rem;
+  }
+}

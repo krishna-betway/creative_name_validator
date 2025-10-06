@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Name Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Creative Name Validator Section -->
+        <div class="validator-container">
+            <h2>Creative Name Validator</h2>
+            <p><strong>Note:</strong> 12 fields are mandatory, Creative Job ID and Creative Content Detail are optional.</p>
+            <label for="creativeName">Creative Name</label>
+            <input type="text" id="creativeName" placeholder="e.g. BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_300x250_CAN196_WelcomeBonus">
+            <button onclick="validateCreativeName()">Validate Creative Name</button>
+            <div class="example">
+                <strong>Mandatory Format (12 fields):</strong>
+                <code>Group_Brand_Country_Region_Language_Product_ProductDetail_CreativeCategory_CreativeVisualDetail_CallToAction_CreativeFormat_Size</code>
+                <br><br>
+                <strong>With Optional Fields (14 fields):</strong>
+                <code>Group_Brand_Country_Region_Language_Product_ProductDetail_CreativeCategory_CreativeVisualDetail_CallToAction_CreativeFormat_Size_CreativeJobID_CreativeContentDetail</code>
+                <br><br>
+                <strong>Example (with optional fields):</strong>
+                <code>BWG_BTW_UK_ALL_EN_SB_Football_G_ThiHen_InstallApp_VID15S_1920x1080_CAN196_WelcomeBonus</code>
+                <br><br>
+                <strong>Example (mandatory only):</strong>
+                <code>BWG_BTW_UK_ALL_EN_CS_Roulette_P_ThiHen_Register_STAT_300x250</code>
+            </div>
+            <div id="creativeResult"></div>
+        </div>
+
+        <!-- Creative Name Generator Section -->
+        <div class="generator-container">
+            <h2>Creative Name Generator (Excel-like Grid)</h2>
+            <p><strong>Excel-like interface with autocomplete, drag-fill, and bulk generation</strong></p>
+            
+            <div class="generator-controls">
+                <button onclick="addRows(5)" class="add-btn">Add 5 Rows</button>
+                <button onclick="removeSelectedRows()" class="remove-btn">Remove Selected</button>
+                <button onclick="generateAllNames()" class="generate-btn">Generate All Names</button>
+                <button onclick="clearAllRows()" class="clear-btn">Clear All</button>
+                <button onclick="exportResults()" class="export-btn">Export Results</button>
+                <button onclick="fillDown()" class="fill-btn">Fill Down Selected</button>
+            </div>
+            
+            <div class="grid-container">
+                <div class="grid-wrapper">
+                    <table id="excelGrid" class="excel-grid">
+                        <thead>
+                            <tr>
+                                <th class="row-header"><input type="checkbox" id="selectAll" onchange="toggleSelectAll()"></th>
+                                <th class="col-header" data-col="0">Group<br><small>BWG, SPG</small></th>
+                                <th class="col-header" data-col="1">Brand<br><small>BTW, JPC, etc.</small></th>
+                                <th class="col-header" data-col="2">Country<br><small>UK, CA, etc.</small></th>
+                                <th class="col-header" data-col="3">Region<br><small>ALL, ONT, ROC</small></th>
+                                <th class="col-header" data-col="4">Language<br><small>EN, ES, FR</small></th>
+                                <th class="col-header" data-col="5">Product<br><small>SB, CS</small></th>
+                                <th class="col-header" data-col="6">Product Detail<br><small>Football, Roulette</small></th>
+                                <th class="col-header" data-col="7">Category<br><small>G, P</small></th>
+                                <th class="col-header" data-col="8">Visual Detail<br><small>ThiHen, etc.</small></th>
+                                <th class="col-header" data-col="9">Call to Action<br><small>InstallApp, etc.</small></th>
+                                <th class="col-header" data-col="10">Format<br><small>VID15S, STAT</small></th>
+                                <th class="col-header" data-col="11">Size<br><small>300x250</small></th>
+                                <th class="col-header optional" data-col="12">Job ID<br><small>CAN196 (Opt)</small></th>
+                                <th class="col-header optional" data-col="13">Content Detail<br><small>WelcomeBonus (Opt)</small></th>
+                                <th class="col-header result" data-col="14">Generated Name</th>
+                                <th class="col-header status" data-col="15">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="gridBody">
+                            <!-- Rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Autocomplete dropdown -->
+            <div id="autocompleteDropdown" class="autocomplete-dropdown"></div>
+            
+            <div id="bulkResults"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
